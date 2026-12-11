@@ -35,7 +35,7 @@ FROM node:24-alpine3.24 AS node-slim
 RUN apk add --no-cache binutils && strip /usr/local/bin/node
 
 # ---- runtime ----
-FROM alpine:3.24 AS runtime
+FROM alpine:3.25 AS runtime
 RUN apk add --no-cache libstdc++ \
     && addgroup -g 1000 -S node && adduser -u 1000 -S -G node -h /home/node node
 COPY --from=node-slim /usr/local/bin/node /usr/local/bin/node
